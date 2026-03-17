@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D simulation of the Harvard Architecture instruction cycle with parallel memory access and dual buses.">
+  <title>Harvard Simulation — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="container" style="padding-top:1rem;">
+      <h2 class="section-title" style="margin-bottom:0.5rem;">Harvard Simulation</h2>
+      <p class="section-subtitle" style="margin-bottom:1.5rem;">Watch parallel instruction & data access through separate buses</p>
+    </div>
+    <div class="sim-page">
+      <div class="sim-canvas-wrap" id="harvSimCanvas"></div>
+      <div class="sim-sidebar">
+        <div class="sim-controls">
+          <h3>⚙️ Controls</h3>
+          <div class="control-row">
+            <button class="control-btn" id="btnStart">▶ Start</button>
+            <button class="control-btn" id="btnPause">⏸ Pause</button>
+            <button class="control-btn" id="btnReset">↺ Reset</button>
+            <button class="control-btn" id="btnStep">⏭ Step</button>
+          </div>
+          <div class="speed-control">
+            <label>Speed: <span id="speedLabel">1x</span></label>
+            <input type="range" class="speed-slider" id="speedSlider" min="1" max="5" value="2" step="0.5">
+          </div>
+          <div class="step-indicator" id="stepIndicator">
+            <div class="step-dot" data-step="0"></div>
+            <div class="step-dot" data-step="1"></div>
+            <div class="step-dot" data-step="2"></div>
+            <div class="step-dot" data-step="3"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;font-size:0.75rem;">
+            <span style="color:var(--accent-cyan);">● Fetch</span>
+            <span style="color:var(--accent-purple);">● Decode</span>
+            <span style="color:var(--accent-green);">● Execute</span>
+            <span style="color:var(--accent-orange);">● Store</span>
+          </div>
+        </div>
+        <div class="explanation-panel" id="explanationPanel">
+          <h3>📖 Live Explanation</h3>
+          <div id="stepTitle" class="step-title">Ready to Start</div>
+          <div id="stepDesc" class="step-description">Press <strong>Start</strong> to begin the Harvard instruction cycle, or use <strong>Step</strong> to advance one phase at a time.</div>
+          <div id="activeComponent" class="step-component" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/harvard-sim.js"></script>
+</body>
+</html>

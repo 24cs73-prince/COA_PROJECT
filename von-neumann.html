@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about the Von Neumann Architecture — its components, working, advantages, bottleneck, and real-life analogy.">
+  <title>Von Neumann Architecture — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up">📘 Architecture Deep Dive</div>
+        <h1 class="fade-in-up" style="margin-bottom:1rem;">Von Neumann <span class="gradient-text">Architecture</span></h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:700px;font-size:1.1rem;">
+          Proposed by mathematician <strong>John von Neumann</strong> in 1945, this architecture became the foundation for virtually all modern general-purpose computers.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3D Block Diagram -->
+    <section style="padding:2rem 0 3rem;">
+      <div class="container">
+        <h2 class="section-title fade-in-up">3D Block Diagram</h2>
+        <p class="section-subtitle fade-in-up">Interactive visualization of the Von Neumann architecture — a single memory connected to the CPU via a shared bus.</p>
+        <div class="canvas-container fade-in-up" id="vnDiagram"></div>
+      </div>
+    </section>
+
+    <!-- Definition -->
+    <section>
+      <div class="container">
+        <div class="glass-panel fade-in-up" style="max-width:900px;margin:0 auto;">
+          <h3 style="color:var(--accent-cyan);margin-bottom:1rem;">📖 Definition</h3>
+          <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.9;">
+            The Von Neumann Architecture is a computer design where <strong>instructions (program code) and data share the same memory space</strong> and are accessed through a <strong>single bus system</strong>. The CPU fetches one item at a time — either an instruction or data — from this shared memory.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">Key Components</h2>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">🧠</div>
+            <h3>CPU (Central Processing Unit)</h3>
+            <p>The "brain" of the computer. Contains two main sub-units:</p>
+            <ul style="color:var(--text-muted);margin-top:0.5rem;list-style:none;">
+              <li>• <strong>ALU</strong> (Arithmetic Logic Unit) — performs calculations and logical operations</li>
+              <li>• <strong>CU</strong> (Control Unit) — directs operations, fetches instructions, manages timing</li>
+              <li>• <strong>Registers</strong> — tiny, ultra-fast storage inside the CPU</li>
+            </ul>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">💾</div>
+            <h3>Memory (RAM)</h3>
+            <p>A <strong>single unified memory</strong> that stores both:</p>
+            <ul style="color:var(--text-muted);margin-top:0.5rem;list-style:none;">
+              <li>• Program instructions (what to do)</li>
+              <li>• Data (what to work with)</li>
+            </ul>
+            <p style="margin-top:0.5rem;color:var(--accent-red);font-size:0.85rem;">⚠️ This shared design creates the "bottleneck"</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon green">🚌</div>
+            <h3>Bus System (Single)</h3>
+            <p>A single set of wires connecting the CPU to memory:</p>
+            <ul style="color:var(--text-muted);margin-top:0.5rem;list-style:none;">
+              <li>• <strong>Data Bus</strong> — carries actual data/instructions</li>
+              <li>• <strong>Address Bus</strong> — specifies memory location</li>
+              <li>• <strong>Control Bus</strong> — carries read/write signals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">How It Works — Step by Step</h2>
+        <p class="section-subtitle fade-in-up">The CPU processes instructions one at a time in a cycle called the Fetch-Decode-Execute cycle.</p>
+        <div style="max-width:800px;margin:0 auto;">
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-cyan);">
+            <h4 style="color:var(--accent-cyan);">Step 1: FETCH</h4>
+            <p style="color:var(--text-secondary);">The Control Unit sends the address of the next instruction to memory via the address bus. The instruction is loaded from memory into the CPU via the data bus.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-purple);">
+            <h4 style="color:var(--accent-purple);">Step 2: DECODE</h4>
+            <p style="color:var(--text-secondary);">The Control Unit interprets the fetched instruction — determining what operation to perform (add, subtract, load, store, etc.) and what data/addresses are involved.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-green);">
+            <h4 style="color:var(--accent-green);">Step 3: EXECUTE</h4>
+            <p style="color:var(--text-secondary);">The ALU performs the actual operation. If data is needed from memory, it must wait (because the bus was just used to fetch the instruction — this is the bottleneck!).</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-orange);">
+            <h4 style="color:var(--accent-orange);">Step 4: STORE</h4>
+            <p style="color:var(--text-secondary);">Results are written back to memory or to a register. The Program Counter is updated to point to the next instruction, and the cycle repeats.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottleneck -->
+    <section>
+      <div class="container">
+        <div class="info-box warning fade-in-up" style="max-width:800px;margin:2rem auto;">
+          <h4 style="color:var(--accent-red);">⚠️ The Von Neumann Bottleneck</h4>
+          <p>Since instructions and data share the <strong>same bus</strong>, the CPU can only fetch one thing at a time. If it just fetched an instruction and now needs data, it must wait. This creates a <strong>traffic jam</strong> — the CPU is faster than the bus, so it's often idle waiting for data. This limitation is called the <strong style="color:var(--accent-red);">Von Neumann Bottleneck</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analogy -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <div class="analogy-card fade-in-up">
+          <div class="emoji">🛣️</div>
+          <h4>Real-Life Analogy: Single-Lane Road</h4>
+          <p>Imagine a <strong>single-lane road</strong> connecting a factory (CPU) to a warehouse (Memory). Both raw materials (data) and work orders (instructions) must travel on this same road. If a truck carrying work orders is on the road, the truck with raw materials must wait. This back-and-forth on a single lane causes delays — just like the Von Neumann bottleneck!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages / Disadvantages -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">Pros & Cons</h2>
+        <div class="pros-cons fade-in-up">
+          <div class="pros">
+            <h4>✅ Advantages</h4>
+            <ul>
+              <li>Simpler and cheaper to manufacture</li>
+              <li>Flexible — same memory for any mix of code and data</li>
+              <li>Easier to program (unified address space)</li>
+              <li>Well-established and widely supported</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>❌ Disadvantages</h4>
+            <ul>
+              <li>Von Neumann Bottleneck limits speed</li>
+              <li>CPU often idle waiting for memory</li>
+              <li>Sequential instruction/data access</li>
+              <li>Security risk — code can overwrite itself</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        <a href="von-neumann-sim.html" class="btn btn-primary btn-lg">🎮 Try the 3D Simulation</a>
+        <a href="harvard.html" class="btn btn-secondary btn-lg" style="margin-left:1rem;">Next: Harvard Architecture →</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/von-neumann-detail.js"></script>
+</body>
+</html>

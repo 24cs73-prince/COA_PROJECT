@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Educational summary and interactive quiz on Von Neumann and Harvard computer architectures.">
+  <title>About & Summary — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up">🎓 Educational Summary</div>
+        <h1 class="fade-in-up">Summary & <span class="gradient-text">Concepts</span></h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:650px;font-size:1.1rem;">A complete review of all key terms, concepts, and the instruction cycle — everything you need for your presentation.</p>
+      </div>
+    </section>
+
+    <!-- Key Takeaways -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">Key Takeaways</h2>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1.5rem;">
+          <h3 style="color:var(--accent-cyan);margin-bottom:1rem;font-size:1rem;">🔗 Von Neumann Architecture</h3>
+          <ul style="color:var(--text-secondary);list-style:none;">
+            <li style="padding:0.35rem 0;">✅ Single shared memory for instructions and data</li>
+            <li style="padding:0.35rem 0;">✅ Single bus system creates the Von Neumann Bottleneck</li>
+            <li style="padding:0.35rem 0;">✅ Simpler, cheaper, more flexible design</li>
+            <li style="padding:0.35rem 0;">✅ Used in PCs, laptops, servers, smartphones</li>
+            <li style="padding:0.35rem 0;">✅ Analogy: Single-lane road between factory and warehouse</li>
+          </ul>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1.5rem;">
+          <h3 style="color:var(--accent-purple);margin-bottom:1rem;font-size:1rem;">⚡ Harvard Architecture</h3>
+          <ul style="color:var(--text-secondary);list-style:none;">
+            <li style="padding:0.35rem 0;">✅ Separate instruction and data memories</li>
+            <li style="padding:0.35rem 0;">✅ Dual bus system enables parallel access</li>
+            <li style="padding:0.35rem 0;">✅ Faster but more complex and expensive</li>
+            <li style="padding:0.35rem 0;">✅ Used in microcontrollers, DSPs, embedded systems</li>
+            <li style="padding:0.35rem 0;">✅ Analogy: Two-lane highway with separate routes</li>
+          </ul>
+        </div>
+        <div class="glass-panel fade-in-up">
+          <h3 style="color:var(--accent-green);margin-bottom:1rem;font-size:1rem;">🔀 Modified Harvard (Modern CPUs)</h3>
+          <ul style="color:var(--text-secondary);list-style:none;">
+            <li style="padding:0.35rem 0;">✅ Harvard internally (separate L1 caches for instructions & data)</li>
+            <li style="padding:0.35rem 0;">✅ Von Neumann externally (unified main memory)</li>
+            <li style="padding:0.35rem 0;">✅ Best of both worlds — used in ARM and x86 processors</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossary of Key Terms -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">📖 Glossary of Key Terms</h2>
+        <p class="section-subtitle fade-in-up">Essential terminology you need to know for computer architecture.</p>
+
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-cyan);font-size:0.95rem;">CPU (Central Processing Unit)</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">The "brain" of the computer that performs all computations. Contains the ALU (Arithmetic Logic Unit) for math/logic operations and the CU (Control Unit) for directing operations.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-cyan);font-size:0.95rem;">ALU (Arithmetic Logic Unit)</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">The part of the CPU that performs arithmetic (add, subtract, multiply) and logical (AND, OR, NOT, compare) operations on data.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-cyan);font-size:0.95rem;">Control Unit (CU)</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">Directs the operation of the processor. It fetches instructions from memory, decodes them, and coordinates the ALU, memory, and I/O devices.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-purple);font-size:0.95rem;">Bus</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">A communication pathway (set of wires) that transfers data between components. Three types: <strong>Data Bus</strong> (carries data), <strong>Address Bus</strong> (specifies memory location), <strong>Control Bus</strong> (carries command signals like read/write).</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-purple);font-size:0.95rem;">Program Counter (PC)</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">A special register in the CPU that holds the memory address of the next instruction to be fetched. It increments automatically after each fetch.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-red);font-size:0.95rem;">Von Neumann Bottleneck</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">The performance limitation caused by sharing a single bus for both instructions and data. The CPU must wait while one type of transfer completes before starting the other.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;">
+          <h4 style="color:var(--accent-green);font-size:0.95rem;">Pipelining</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">A technique where multiple instruction stages (fetch, decode, execute, store) overlap in time, improving throughput. Harvard architecture naturally supports this due to separate buses.</p>
+        </div>
+        <div class="glass-panel fade-in-up">
+          <h4 style="color:var(--accent-green);font-size:0.95rem;">Modified Harvard Architecture</h4>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">A hybrid design used in modern CPUs (Intel, ARM) that uses separate L1 caches for instructions and data (Harvard-style) but a single unified main memory (Von Neumann-style).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instruction Cycle Breakdown -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">🔄 The Instruction Cycle</h2>
+        <p class="section-subtitle fade-in-up">Every instruction goes through these four phases — the heartbeat of any processor.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-cyan);">
+            <h4 style="color:var(--accent-cyan);font-size:0.95rem;">1. FETCH</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">CU reads the address from the Program Counter, sends it to memory via the Address Bus, and receives the instruction via the Data Bus.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-purple);">
+            <h4 style="color:var(--accent-purple);font-size:0.95rem;">2. DECODE</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">CU interprets the binary instruction — determines the operation type, identifies source/destination registers, and prepares the ALU.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-green);">
+            <h4 style="color:var(--accent-green);font-size:0.95rem;">3. EXECUTE</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">ALU performs the operation (arithmetic, logic, data movement). May need to fetch operands from memory — this is where the bottleneck occurs in Von Neumann.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-orange);">
+            <h4 style="color:var(--accent-orange);font-size:0.95rem;">4. STORE</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Results are written back to a register or memory. The Program Counter increments, and the cycle repeats for the next instruction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Timeline -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">🕰️ Historical Timeline</h2>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-cyan);">
+          <h4 style="color:var(--accent-cyan);font-size:0.95rem;">1944 — Harvard Mark I</h4>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Built at Harvard University by Howard Aiken. Used separate storage for instructions (punched tape) and data (mechanical counters). This was the first Harvard architecture machine.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-purple);">
+          <h4 style="color:var(--accent-purple);font-size:0.95rem;">1945 — Von Neumann's Report</h4>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">John von Neumann published the "First Draft of a Report on the EDVAC," proposing a stored-program computer with a single shared memory. This became the dominant architecture for general-purpose computing.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-green);">
+          <h4 style="color:var(--accent-green);font-size:0.95rem;">1970s-80s — Microcontroller Era</h4>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Harvard architecture found new life in microcontrollers (PIC, AVR) where fixed programs in ROM and separate data RAM provided speed and reliability for embedded applications.</p>
+        </div>
+        <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-orange);">
+          <h4 style="color:var(--accent-orange);font-size:0.95rem;">Modern Era — Modified Harvard</h4>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Today's processors (Intel Core, ARM Cortex) use a hybrid: separate L1 instruction and data caches (Harvard) with unified L2/L3 cache and main memory (Von Neumann). Best of both worlds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section>
+      <div class="container" style="max-width:800px;text-align:center;">
+        <h2 class="section-title fade-in-up">About ArchViz</h2>
+        <div class="glass-panel fade-in-up">
+          <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.8;">
+            <strong>ArchViz</strong> is an interactive 3D educational platform designed to make computer architecture concepts accessible to beginners. Through visual simulations, step-by-step explanations, and real-world examples, we aim to make learning both engaging and memorable.
+          </p>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:1rem;">
+            Built with HTML, CSS, JavaScript, and Three.js. Perfect for college presentations, viva demonstrations, and self-learning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        <a href="index.html" class="btn btn-primary btn-lg">🏠 Back to Home</a>
+        <a href="von-neumann-sim.html" class="btn btn-secondary btn-lg" style="margin-left:1rem;">🎮 Revisit Simulations</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

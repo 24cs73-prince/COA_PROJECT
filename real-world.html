@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-world applications of Von Neumann and Harvard architectures — PCs, microcontrollers, embedded systems, and more.">
+  <title>Real-World Applications — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up">🌍 Real-World Usage</div>
+        <h1 class="fade-in-up">Where Are They <span class="gradient-text">Used?</span></h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:650px;font-size:1.1rem;">Both architectures power the devices you use every day — from laptops to smart home sensors.</p>
+      </div>
+    </section>
+
+    <!-- 3D Scene -->
+    <section style="padding:1rem 0 3rem;">
+      <div class="container">
+        <div class="canvas-container fade-in-up" id="realWorldCanvas" style="height:350px;"></div>
+      </div>
+    </section>
+
+    <!-- Von Neumann Usage -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up" style="color:var(--accent-cyan);">Von Neumann Architecture</h2>
+        <p class="section-subtitle fade-in-up">Used in general-purpose computing where flexibility matters most</p>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">💻</div>
+            <h3>Personal Computers</h3>
+            <p>Desktops and laptops use Von Neumann architecture. Intel and AMD processors follow this model because it allows running <strong>any software</strong> — browsers, games, office apps — from the same flexible memory.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">🖥️</div>
+            <h3>Servers & Data Centers</h3>
+            <p>Cloud servers running web applications, databases, and AI workloads use Von Neumann designs. The <strong>flexibility to allocate memory</strong> between different programs is essential for multitasking.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">📱</div>
+            <h3>Smartphones</h3>
+            <p>Modern phones like those running ARM processors use a <strong>modified Von Neumann</strong> architecture externally. They can run diverse apps from a single memory pool, making them versatile.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">🎮</div>
+            <h3>Gaming Consoles</h3>
+            <p>PlayStation, Xbox, and Nintendo Switch use Von Neumann-based designs to handle diverse game requirements with flexible memory management.</p>
+          </div>
+        </div>
+
+        <div class="info-box fade-in-up" style="max-width:800px;margin:2rem auto;">
+          <h4>💡 Why Von Neumann for These Devices?</h4>
+          <p><strong>Flexibility is king.</strong> General-purpose devices need to run many different types of software. Von Neumann's shared memory allows the OS to dynamically allocate memory between programs — something Harvard's fixed partitions can't easily do. The bottleneck is mitigated by <strong>caches, pipelining, and multi-core designs</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harvard Usage -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up" style="background:linear-gradient(135deg, var(--accent-purple), var(--accent-pink));-webkit-background-clip:text;">Harvard Architecture</h2>
+        <p class="section-subtitle fade-in-up">Used in specialized, performance-critical applications</p>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon purple">🤖</div>
+            <h3>Microcontrollers (Arduino, PIC)</h3>
+            <p>Arduino, PIC, and AVR microcontrollers use Harvard architecture. They run a <strong>single fixed program</strong> repeatedly, so the speed benefit of parallel access is more valuable than memory flexibility.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">📡</div>
+            <h3>Digital Signal Processors (DSP)</h3>
+            <p>DSPs in audio equipment, telecommunications, and radar systems use Harvard architecture for <strong>real-time signal processing</strong> where every microsecond counts.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">🏭</div>
+            <h3>Embedded Systems</h3>
+            <p>Devices like washing machine controllers, car engine management systems, and medical devices use Harvard for <strong>predictable, fast, and reliable</strong> execution of fixed programs.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">🛡️</div>
+            <h3>Security-Critical Systems</h3>
+            <p>Military and aerospace systems benefit from Harvard's <strong>natural code/data separation</strong>, making it harder for malicious data to corrupt program instructions.</p>
+          </div>
+        </div>
+
+        <div class="info-box fade-in-up" style="max-width:800px;margin:2rem auto;border-left-color:var(--accent-purple);">
+          <h4 style="color:var(--accent-purple);">💡 Why Harvard for These Devices?</h4>
+          <p><strong>Speed and safety matter more than flexibility.</strong> These devices run the same program continuously. Harvard's parallel access ensures fast, predictable performance. The separate memory also prevents accidental code corruption — critical in medical devices and cars.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modified Harvard -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <div class="analogy-card fade-in-up">
+          <div class="emoji">🔀</div>
+          <h4>The Hybrid: Modified Harvard Architecture</h4>
+          <p>Modern processors like <strong>ARM Cortex</strong> and <strong>Intel x86</strong> actually use a <strong>Modified Harvard</strong> approach — Harvard internally (separate instruction and data caches for speed) but Von Neumann externally (single unified main memory for flexibility). This gives the best of both worlds!</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        <a href="performance.html" class="btn btn-primary btn-lg">📊 Performance Analysis →</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/real-world.js"></script>
+</body>
+</html>

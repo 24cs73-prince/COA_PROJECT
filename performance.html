@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Performance comparison of Von Neumann vs Harvard architectures — speed, efficiency, cost, and when to use each.">
+  <title>Performance Analysis — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up">📊 Performance Analysis</div>
+        <h1 class="fade-in-up">Speed, Cost & <span class="gradient-text">Efficiency</span></h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:650px;font-size:1.1rem;">A data-driven look at how both architectures compare in real metrics.</p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section style="padding:1rem 0 3rem;">
+      <div class="container">
+        <div class="stats-row fade-in-up">
+          <div class="stat-card">
+            <div class="stat-value" id="statSpeed">0%</div>
+            <div class="stat-label">Harvard Speed Advantage</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statCost">0%</div>
+            <div class="stat-label">VN Cost Savings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statFlex">0%</div>
+            <div class="stat-label">VN Flexibility Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statSec">0%</div>
+            <div class="stat-label">Harvard Security Advantage</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bar Charts -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">Visual Comparison</h2>
+        <p class="section-subtitle fade-in-up">Relative performance across key metrics. Cyan = Von Neumann, Purple = Harvard.</p>
+        <div class="glass-panel fade-in-up">
+          <div class="bar-chart" id="barChart">
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-speed-vn" style="height:0px;" data-target="120"></div>
+              <div class="bar purple" id="bar-speed-h" style="height:0px;" data-target="200"></div>
+              <div class="bar-label">Speed</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-cost-vn" style="height:0px;" data-target="180"></div>
+              <div class="bar purple" id="bar-cost-h" style="height:0px;" data-target="80"></div>
+              <div class="bar-label">Cost Efficiency</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-flex-vn" style="height:0px;" data-target="200"></div>
+              <div class="bar purple" id="bar-flex-h" style="height:0px;" data-target="90"></div>
+              <div class="bar-label">Flexibility</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-complex-vn" style="height:0px;" data-target="180"></div>
+              <div class="bar purple" id="bar-complex-h" style="height:0px;" data-target="100"></div>
+              <div class="bar-label">Simplicity</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-pipe-vn" style="height:0px;" data-target="100"></div>
+              <div class="bar purple" id="bar-pipe-h" style="height:0px;" data-target="190"></div>
+              <div class="bar-label">Pipelining</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar cyan" id="bar-sec-vn" style="height:0px;" data-target="100"></div>
+              <div class="bar purple" id="bar-sec-h" style="height:0px;" data-target="200"></div>
+              <div class="bar-label">Security</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:2rem;justify-content:center;margin-top:1rem;font-size:0.85rem;">
+            <span style="color:var(--accent-cyan);">■ Von Neumann</span>
+            <span style="color:var(--accent-purple);">■ Harvard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- When To Use -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">When To Use Which?</h2>
+        <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-cyan);">
+            <h3 style="color:var(--accent-cyan);margin-bottom:1rem;">Choose Von Neumann When:</h3>
+            <ul style="color:var(--text-secondary);list-style:none;">
+              <li style="padding:0.4rem 0;">✓ You need to run <strong>diverse software</strong></li>
+              <li style="padding:0.4rem 0;">✓ <strong>Cost</strong> is a primary concern</li>
+              <li style="padding:0.4rem 0;">✓ Programs vary in size and memory needs</li>
+              <li style="padding:0.4rem 0;">✓ You need <strong>dynamic memory allocation</strong></li>
+              <li style="padding:0.4rem 0;">✓ General-purpose computing is the goal</li>
+              <li style="padding:0.4rem 0;">✓ Software updates and changes are frequent</li>
+            </ul>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-purple);">
+            <h3 style="color:var(--accent-purple);margin-bottom:1rem;">Choose Harvard When:</h3>
+            <ul style="color:var(--text-secondary);list-style:none;">
+              <li style="padding:0.4rem 0;">✓ <strong>Speed</strong> is critical (real-time systems)</li>
+              <li style="padding:0.4rem 0;">✓ The program is <strong>fixed and unchanging</strong></li>
+              <li style="padding:0.4rem 0;">✓ <strong>Security</strong> against code injection matters</li>
+              <li style="padding:0.4rem 0;">✓ Predictable execution timing is required</li>
+              <li style="padding:0.4rem 0;">✓ Embedded or signal processing applications</li>
+              <li style="padding:0.4rem 0;">✓ Power efficiency is important</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Analysis -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">Deep Dive: Speed Comparison</h2>
+        <div class="glass-panel fade-in-up">
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">In a simple <strong>LOAD + ADD + STORE</strong> operation:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div>
+              <h4 style="color:var(--accent-cyan);font-size:0.9rem;">Von Neumann Steps:</h4>
+              <ol style="color:var(--text-muted);font-size:0.9rem;padding-left:1.2rem;">
+                <li>Fetch instruction (bus busy)</li>
+                <li>Decode instruction</li>
+                <li>Fetch data (bus busy again)</li>
+                <li>Execute ADD</li>
+                <li>Store result (bus busy again)</li>
+              </ol>
+              <p style="color:var(--accent-red);font-size:0.85rem;margin-top:0.5rem;"><strong>3 bus uses</strong> — sequential</p>
+            </div>
+            <div>
+              <h4 style="color:var(--accent-purple);font-size:0.9rem;">Harvard Steps:</h4>
+              <ol style="color:var(--text-muted);font-size:0.9rem;padding-left:1.2rem;">
+                <li>Fetch instruction + Fetch data (parallel!)</li>
+                <li>Decode instruction</li>
+                <li>Execute ADD</li>
+                <li>Store result + Fetch next instr (parallel!)</li>
+              </ol>
+              <p style="color:var(--accent-green);font-size:0.85rem;margin-top:0.5rem;"><strong>Parallel access</strong> — faster!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+
+</html>

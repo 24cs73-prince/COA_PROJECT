@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about the Harvard Architecture — separate instruction and data memory, parallel access, and real-world usage.">
+  <title>Harvard Architecture — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up" style="border-color:rgba(128,64,255,0.3);color:var(--accent-purple);background:rgba(128,64,255,0.08);">📗 Architecture Deep Dive</div>
+        <h1 class="fade-in-up" style="margin-bottom:1rem;">Harvard <span class="gradient-text">Architecture</span></h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:700px;font-size:1.1rem;">
+          Developed at Harvard University in the 1940s for the Mark I computer, this architecture separates instruction and data memory for faster, parallel processing.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3D Diagram -->
+    <section style="padding:2rem 0 3rem;">
+      <div class="container">
+        <h2 class="section-title fade-in-up">3D Block Diagram</h2>
+        <p class="section-subtitle fade-in-up">Two separate memory units connected to the CPU through independent buses — enabling simultaneous access.</p>
+        <div class="canvas-container fade-in-up" id="harvardDiagram"></div>
+      </div>
+    </section>
+
+    <!-- Definition -->
+    <section>
+      <div class="container">
+        <div class="glass-panel fade-in-up" style="max-width:900px;margin:0 auto;border-top:3px solid var(--accent-purple);">
+          <h3 style="color:var(--accent-purple);margin-bottom:1rem;">📖 Definition</h3>
+          <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.9;">
+            The Harvard Architecture is a computer design where <strong>instructions and data are stored in separate memory units</strong>, each with its <strong>own dedicated bus</strong>. This allows the CPU to fetch an instruction and read/write data <strong>simultaneously</strong>, eliminating the bottleneck found in Von Neumann designs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">Key Components</h2>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon purple">🧠</div>
+            <h3>CPU (Central Processing Unit)</h3>
+            <p>Same as Von Neumann — contains ALU, Control Unit, and Registers. However, it has <strong>two separate interfaces</strong> to connect to both memory banks simultaneously.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">📘</div>
+            <h3>Instruction Memory</h3>
+            <p>A <strong>dedicated memory</strong> that stores only program instructions (code). The CPU reads from this memory to know what operations to perform.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon green">📊</div>
+            <h3>Data Memory</h3>
+            <p>A <strong>separate memory</strong> that stores only data values. The CPU reads from and writes to this memory during calculations.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon orange">🚌</div>
+            <h3>Dual Bus System</h3>
+            <p><strong>Two independent sets of buses</strong> — one for instruction memory and one for data memory. Each set includes data, address, and control buses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">How It Works — Step by Step</h2>
+        <p class="section-subtitle fade-in-up">The key advantage: fetching instructions and accessing data can happen at the same time!</p>
+        <div style="max-width:800px;margin:0 auto;">
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-cyan);">
+            <h4 style="color:var(--accent-cyan);">Step 1: FETCH (via Instruction Bus)</h4>
+            <p style="color:var(--text-secondary);">The Control Unit fetches the next instruction from <strong>Instruction Memory</strong> through the dedicated instruction bus. Meanwhile, the data bus is <strong>free for other operations</strong>.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-purple);">
+            <h4 style="color:var(--accent-purple);">Step 2: DECODE</h4>
+            <p style="color:var(--text-secondary);">The Control Unit decodes the instruction. While decoding, the next instruction can already begin being fetched (pipelining opportunity).</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="margin-bottom:1rem;border-left:3px solid var(--accent-green);">
+            <h4 style="color:var(--accent-green);">Step 3: EXECUTE (via Data Bus)</h4>
+            <p style="color:var(--text-secondary);">The ALU executes the operation. If data is needed, it's fetched from <strong>Data Memory</strong> through the separate data bus — <strong>no waiting!</strong> The instruction bus remains available.</p>
+          </div>
+          <div class="glass-panel fade-in-up" style="border-left:3px solid var(--accent-orange);">
+            <h4 style="color:var(--accent-orange);">Step 4: STORE (via Data Bus)</h4>
+            <p style="color:var(--text-secondary);">Results are written back to Data Memory. Since this uses the data bus, the instruction bus can simultaneously fetch the next instruction — enabling <strong>pipelining</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantage Highlight -->
+    <section>
+      <div class="container">
+        <div class="info-box fade-in-up" style="max-width:800px;margin:2rem auto;border-left-color:var(--accent-green);">
+          <h4 style="color:var(--accent-green);">🚀 No Bottleneck!</h4>
+          <p>Because instruction and data paths are completely independent, the CPU never waits for one bus to free up. This is why Harvard architecture is <strong>inherently faster</strong> for fixed, repetitive tasks — like signal processing or controlling a microcontroller.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analogy -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <div class="analogy-card fade-in-up">
+          <div class="emoji">🛣️🛣️</div>
+          <h4>Real-Life Analogy: Two-Lane Highway</h4>
+          <p>Imagine a factory (CPU) connected to <strong>two separate warehouses</strong> by <strong>two independent roads</strong>. One road carries only work orders (instructions), and the other carries only raw materials (data). Trucks on both roads can travel <strong>simultaneously</strong> without blocking each other. This is much faster than the single-lane Von Neumann road!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section>
+      <div class="container" style="max-width:800px;">
+        <h2 class="section-title fade-in-up">Pros & Cons</h2>
+        <div class="pros-cons fade-in-up">
+          <div class="pros">
+            <h4>✅ Advantages</h4>
+            <ul>
+              <li>No Von Neumann bottleneck</li>
+              <li>Simultaneous instruction & data access</li>
+              <li>Higher throughput and speed</li>
+              <li>Better security — code can't overwrite itself</li>
+              <li>Ideal for real-time and embedded systems</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>❌ Disadvantages</h4>
+            <ul>
+              <li>More complex hardware design</li>
+              <li>Higher manufacturing cost</li>
+              <li>Memory allocation is fixed and inflexible</li>
+              <li>Unused instruction memory can't be used for data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        <a href="harvard-sim.html" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg, var(--accent-purple), var(--accent-pink));">🎮 Try the 3D Simulation</a>
+        <a href="comparison.html" class="btn btn-secondary btn-lg" style="margin-left:1rem;">Next: Compare Both →</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/harvard-detail.js"></script>
+</body>
+</html>

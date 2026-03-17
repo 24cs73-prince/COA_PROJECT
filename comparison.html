@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Side-by-side comparison of Von Neumann and Harvard architectures — memory, speed, complexity, cost, and use cases.">
+  <title>Comparison — ArchViz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <section style="padding:3rem 0 2rem;">
+      <div class="container">
+        <div class="hero-badge fade-in-up">⚖️ Architecture Comparison</div>
+        <h1 class="fade-in-up">Von Neumann <span class="gradient-text">vs</span> Harvard</h1>
+        <p class="fade-in-up" style="color:var(--text-secondary);max-width:650px;font-size:1.1rem;">A clear, visual comparison to help you understand the key differences and when to use each architecture.</p>
+      </div>
+    </section>
+
+    <!-- Animated Data Flow Comparison -->
+    <section style="padding:2rem 0 3rem;">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Data Flow Comparison</h2>
+        <p class="section-subtitle fade-in-up">Watch how data flows differently in each architecture — sequential vs parallel.</p>
+        <div class="canvas-container fade-in-up" id="comparisonCanvas" style="height:500px;"></div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">Feature Comparison</h2>
+        <div class="fade-in-up" style="overflow-x:auto;">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th style="color:var(--accent-cyan);">Von Neumann</th>
+                <th style="color:var(--accent-purple);">Harvard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Memory Structure</strong></td>
+                <td>Single shared memory for instructions & data</td>
+                <td>Separate instruction & data memories</td>
+              </tr>
+              <tr>
+                <td><strong>Bus System</strong></td>
+                <td>Single shared bus</td>
+                <td>Dual independent buses</td>
+              </tr>
+              <tr>
+                <td><strong>Speed</strong></td>
+                <td>Slower (sequential access)</td>
+                <td>Faster (parallel access)</td>
+              </tr>
+              <tr>
+                <td><strong>Bottleneck</strong></td>
+                <td style="color:var(--accent-red);">⚠️ Yes — Von Neumann Bottleneck</td>
+                <td style="color:var(--accent-green);">✓ No bottleneck</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Complexity</strong></td>
+                <td>Simpler design</td>
+                <td>More complex design</td>
+              </tr>
+              <tr>
+                <td><strong>Cost</strong></td>
+                <td>Lower</td>
+                <td>Higher</td>
+              </tr>
+              <tr>
+                <td><strong>Flexibility</strong></td>
+                <td>High — memory can be allocated freely</td>
+                <td>Low — fixed memory partitions</td>
+              </tr>
+              <tr>
+                <td><strong>Security</strong></td>
+                <td>Lower — code can modify itself</td>
+                <td>Higher — code & data separated</td>
+              </tr>
+              <tr>
+                <td><strong>Energy Efficiency</strong></td>
+                <td>Moderate</td>
+                <td>Higher for specific tasks</td>
+              </tr>
+              <tr>
+                <td><strong>Pipelining</strong></td>
+                <td>Limited</td>
+                <td>Natural support for pipelining</td>
+              </tr>
+              <tr>
+                <td><strong>Common Use</strong></td>
+                <td>PCs, Laptops, Servers</td>
+                <td>Microcontrollers, DSPs, Embedded Systems</td>
+              </tr>
+              <tr>
+                <td><strong>Examples</strong></td>
+                <td>Intel x86, AMD, ARM (external)</td>
+                <td>Arduino, PIC, ARM Cortex-M (internal)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Differences Cards -->
+    <section>
+      <div class="container">
+        <h2 class="section-title fade-in-up">Key Differences Explained</h2>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">💾</div>
+            <h3>Memory Structure</h3>
+            <p><strong>Von Neumann</strong> uses one memory pool — simple but causes contention. <strong>Harvard</strong> splits memory into two dedicated pools — faster but inflexible in allocation.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon red">⚡</div>
+            <h3>Speed & Throughput</h3>
+            <p>Harvard can be <strong>up to 2x faster</strong> for specific workloads because it can fetch instructions and data simultaneously, while Von Neumann must alternate between them.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">🔧</div>
+            <h3>Complexity & Cost</h3>
+            <p>Von Neumann's simpler design makes it <strong>cheaper to build</strong> and more versatile. Harvard needs extra wiring, controllers, and memory chips — adding to cost and complexity.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon green">🛡️</div>
+            <h3>Security</h3>
+            <p>In Von Neumann, code and data share space — making <strong>buffer overflow attacks</strong> possible. Harvard's separation provides <strong>natural protection</strong> against code injection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section style="padding:2rem 0 4rem;">
+      <div class="container" style="text-align:center;">
+        <a href="von-neumann-sim.html" class="btn btn-primary btn-lg">🎮 Von Neumann Simulation</a>
+        <a href="harvard-sim.html" class="btn btn-primary btn-lg" style="margin-left:1rem;background:linear-gradient(135deg, var(--accent-purple), var(--accent-pink));">🎯 Harvard Simulation</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/comparison.js"></script>
+</body>
+</html>

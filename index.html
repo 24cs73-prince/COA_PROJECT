@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D educational website exploring Von Neumann and Harvard computer architectures through simulations and visual explanations.">
+  <title>ArchViz — Von Neumann vs Harvard Architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">⚡ Interactive 3D Learning Platform</div>
+          <h1>Understand <span class="gradient-text">Computer Architecture</span> Visually</h1>
+          <p>Dive into the world of Von Neumann and Harvard architectures through stunning 3D simulations, step-by-step animations, and beginner-friendly explanations.</p>
+          <div class="hero-buttons">
+            <a href="von-neumann-sim.html" class="btn btn-primary btn-lg">🎮 Launch Simulation</a>
+            <a href="comparison.html" class="btn btn-secondary btn-lg">⚖️ Compare Architectures</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-3d" id="heroCanvas"></div>
+    </section>
+
+    <!-- What is Architecture -->
+    <section id="whatIs">
+      <div class="container">
+        <h2 class="section-title fade-in-up">What is Computer Architecture?</h2>
+        <p class="section-subtitle fade-in-up">Think of it as the blueprint that defines how a computer's brain is organized — how it stores, retrieves, and processes information.</p>
+        <div class="card-grid">
+          <div class="card fade-in-up">
+            <div class="card-icon cyan">🧠</div>
+            <h3>The Blueprint</h3>
+            <p>Computer architecture defines the fundamental structure — how the CPU, memory, and input/output systems are connected and communicate with each other.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon purple">⚙️</div>
+            <h3>Why Does It Matter?</h3>
+            <p>The architecture determines a computer's speed, efficiency, cost, and what tasks it can perform well. Different designs serve different purposes.</p>
+          </div>
+          <div class="card fade-in-up">
+            <div class="card-icon green">🔄</div>
+            <h3>Two Main Designs</h3>
+            <p>The two most important architectures are <strong>Von Neumann</strong> (shared memory) and <strong>Harvard</strong> (separate memories). Each has unique strengths.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Overview Cards -->
+    <section id="overview">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Two Architectures, Two Philosophies</h2>
+        <p class="section-subtitle fade-in-up">Explore how each design approaches the fundamental challenge of processing instructions and data.</p>
+        <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+          <!-- Von Neumann Card -->
+          <div class="glass-panel fade-in-up" style="border-top: 3px solid var(--accent-cyan);">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+              <div class="card-icon cyan" style="margin-bottom:0;flex-shrink:0;">🔗</div>
+              <h3 style="font-family:var(--font-display);font-size:1.1rem;">Von Neumann Architecture</h3>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:1rem;">
+              Uses a <strong>single shared memory</strong> for both instructions and data. Simple, flexible, and the basis of most modern general-purpose computers.
+            </p>
+            <ul style="color:var(--text-muted);font-size:0.9rem;list-style:none;">
+              <li style="padding:0.3rem 0;">📦 Shared memory for code & data</li>
+              <li style="padding:0.3rem 0;">🚌 Single bus system</li>
+              <li style="padding:0.3rem 0;">⚠️ Von Neumann Bottleneck</li>
+              <li style="padding:0.3rem 0;">💻 Used in PCs & laptops</li>
+            </ul>
+            <div style="margin-top:1.25rem;display:flex;gap:0.75rem;">
+              <a href="von-neumann.html" class="btn btn-primary btn-sm">Learn More</a>
+              <a href="von-neumann-sim.html" class="btn btn-secondary btn-sm">Simulate</a>
+            </div>
+          </div>
+
+          <!-- Harvard Card -->
+          <div class="glass-panel fade-in-up" style="border-top: 3px solid var(--accent-purple);">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+              <div class="card-icon purple" style="margin-bottom:0;flex-shrink:0;">⚡</div>
+              <h3 style="font-family:var(--font-display);font-size:1.1rem;">Harvard Architecture</h3>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:1rem;">
+              Uses <strong>separate memories</strong> for instructions and data, allowing simultaneous access. Faster but more complex and costly.
+            </p>
+            <ul style="color:var(--text-muted);font-size:0.9rem;list-style:none;">
+              <li style="padding:0.3rem 0;">📦 Separate instruction & data memory</li>
+              <li style="padding:0.3rem 0;">🚌 Dual bus system</li>
+              <li style="padding:0.3rem 0;">🚀 No bottleneck</li>
+              <li style="padding:0.3rem 0;">🤖 Used in microcontrollers</li>
+            </ul>
+            <div style="margin-top:1.25rem;display:flex;gap:0.75rem;">
+              <a href="harvard.html" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg, var(--accent-purple), var(--accent-pink));">Learn More</a>
+              <a href="harvard-sim.html" class="btn btn-secondary btn-sm">Simulate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <section id="explore">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Explore Everything</h2>
+        <p class="section-subtitle fade-in-up">Navigate to any section to deepen your understanding.</p>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <a href="von-neumann.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon cyan">📘</div>
+            <h3>Von Neumann</h3>
+            <p>Deep dive into architecture details</p>
+          </a>
+          <a href="harvard.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon purple">📗</div>
+            <h3>Harvard</h3>
+            <p>Explore parallel memory architecture</p>
+          </a>
+          <a href="comparison.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon green">⚖️</div>
+            <h3>Compare</h3>
+            <p>Side-by-side analysis</p>
+          </a>
+          <a href="von-neumann-sim.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon orange">🎮</div>
+            <h3>VN Simulation</h3>
+            <p>Interactive 3D instruction cycle</p>
+          </a>
+          <a href="harvard-sim.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon pink">🎯</div>
+            <h3>Harvard Sim</h3>
+            <p>Watch parallel data flow</p>
+          </a>
+          <a href="real-world.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon cyan">🌍</div>
+            <h3>Real World</h3>
+            <p>Where are they used?</p>
+          </a>
+          <a href="performance.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon purple">📊</div>
+            <h3>Performance</h3>
+            <p>Speed, cost & efficiency</p>
+          </a>
+          <a href="about.html" class="card fade-in-up" style="text-decoration:none;">
+            <div class="card-icon green">🎓</div>
+            <h3>About</h3>
+            <p>Summary & quiz</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+ <!-- Footer -->
+  <footer style="margin-top:3rem;padding:2rem 0;background:rgba(0,0,0,0.4);border-top:1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="text-align:center;color:var(--text-secondary);font-size:0.9rem;">
+      <p>Developed by <strong style="color:var(--accent-cyan);">Patel Princekumar</strong></p>
+      <p>ID: 24CS073 | Subject: COA (CEUC202)</p>
+      <p>CSPIT, CHARUSAT</p>
+    </div>
+  </footer>
+</html>
